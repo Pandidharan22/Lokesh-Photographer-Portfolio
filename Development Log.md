@@ -299,4 +299,49 @@ Created `src/components/Footer.jsx` with:
 3. Restructured with full-width sections and inner centered wrappers
 **Next Steps:** Need to inspect actual browser rendering to identify CSS conflict
 
+### Step 6: Implement Three.js Parallax Hero
+**Status:** ✅ Completed  
+**Timestamp:** Nov 21, 2025
+
+#### Implementation Details:
+Built complete three.js parallax hero using @react-three/fiber and @react-three/drei with:
+
+**Architecture:**
+- **3-Layer Parallax System:**
+  - Background layer (z: -2) - Slowest movement, furthest back
+  - Gopuram layer (z: -1) - Medium movement
+  - Foreground layer (z: 0) - Fastest movement, closest
+  
+**Interactive Features:**
+- **Mouse Parallax:** Layers respond to cursor movement with smooth interpolation
+- **Depth Simulation:** Different z-positions create realistic 3D depth
+- **Mouse Influence:** Each layer has different sensitivity (0.5x, 1x, 1.5x)
+- **Smooth Animation:** Lerp interpolation for fluid motion
+- **Subtle Float:** Gentle sine wave animation for organic feel
+
+**Performance Optimizations:**
+- Device pixel ratio limited to [1, 2] for better performance
+- Suspense boundary with loading fallback
+- WebGL feature detection
+- Graceful fallback to static image for unsupported devices
+
+**Accessibility & Fallback:**
+- WebGL support check on component mount
+- Static image fallback maintains full functionality
+- Same visual hierarchy maintained in fallback mode
+
+#### Technical Components:
+1. `ParallaxLayer` - Individual textured plane with mouse tracking
+2. `ParallaxScene` - Manages all layers and texture loading
+3. `LoadingFallback` - Shows during texture load
+4. `HeroParallax` - Main component with WebGL detection
+
+#### Results:
+- ✅ Full 3D parallax effect working
+- ✅ Mouse-responsive movement
+- ✅ Three layers with proper depth
+- ✅ Performance optimized
+- ✅ Fallback for low-end devices
+- ✅ Title overlay positioned correctly
+
 *Last Updated: November 21, 2025*
