@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #171717; /* neutral-900 */
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.nav-glass{
+  /* Dark glass for better contrast with white text */
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+.fullscreen-hero{
+  /* Full viewport height so hero fills the screen (navbar overlays it)
+     We don't add top padding here so the visual covers the full viewport;
+     scroll targets use `scroll-mt-16` on sections to offset the fixed navbar. */
+  height: 100vh;
+}
