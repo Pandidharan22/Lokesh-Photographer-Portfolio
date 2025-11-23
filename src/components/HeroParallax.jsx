@@ -95,13 +95,13 @@ function ParallaxScene() {
   return (
     <>
       {/* Background layer - slowest movement, furthest back, ALWAYS covers entire viewport */}
-      <ParallaxLayer texture={background} z={-5} speed={0.2} mouseInfluence={0.3} isCover={true} />
-      
-      {/* Middle layer (gopuram) - medium movement */}
-      <ParallaxLayer texture={gopuram} z={-3} speed={0.5} mouseInfluence={1} isCover={false} />
+      <ParallaxLayer texture={background} z={-5} speed={0.3} mouseInfluence={0.3} isCover={true} />
       
       {/* Foreground layer - moved back but still in front of gopuram, shifted and covers full viewport */}
       <ParallaxLayer texture={foreground} z={-2.5} speed={1} mouseInfluence={1.4} isCover={true} offsetX={-0.5} offsetY={2.0} />
+      
+      {/* Middle layer (gopuram) - medium movement */}
+      <ParallaxLayer texture={gopuram} z={-3} speed={0.5} mouseInfluence={1} isCover={false} offsetX={0.55} />
     </>
   );
 }
@@ -151,10 +151,10 @@ export default function HeroParallax() {
           />
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="text-center">
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-wide text-white drop-shadow-lg">
+              <h1 id= "hero-text" className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-wide text-white drop-shadow-lg">
                 LOKESH
               </h1>
-              <p className="mt-3 text-lg md:text-xl text-gray-200">
+              <p id= "hero-text" className="mt-3 text-lg md:text-xl text-gray-200">
                 Wedding Photographer & Editor
               </p>
             </div>
@@ -182,11 +182,19 @@ export default function HeroParallax() {
 
         {/* Title overlay */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-          <div className="text-center">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-wide text-white drop-shadow-2xl">
+          <div className="text-center fade-in-text">
+            <h1 
+              id="hero-title"
+              className="text-5xl md:text-7xl lg:text-8xl tracking-wide drop-shadow-2xl"
+              style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}
+            >
               LOKESH
             </h1>
-            <p className="mt-3 text-lg md:text-xl text-gray-200 drop-shadow-lg">
+            <p 
+              id="hero-subtitle"
+              className="mt-3 text-lg md:text-3xl drop-shadow-5xl"
+              style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 500 }}
+            >
               Wedding Photographer & Editor
             </p>
           </div>

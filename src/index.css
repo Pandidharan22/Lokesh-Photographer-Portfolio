@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
 * {
@@ -13,7 +14,7 @@ html, body {
 }
 
 body {
-  background-color: #171717; /* neutral-900 */
+  background-color: #CED3DC; /* Background color */
   min-height: 100vh;
 }
 
@@ -23,12 +24,9 @@ body {
 }
 
 .nav-glass{
-  /* Dark glass for better contrast with white text */
-  background: rgba(0, 0, 0, 0.45);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  color: #fff;
+  /* Transparent navbar */
+  background: transparent;
+  border: none;
 }
 
 .fullscreen-hero{
@@ -37,3 +35,310 @@ body {
      scroll targets use `scroll-mt-16` on sections to offset the fixed navbar. */
   height: 100vh;
 }
+
+/* Hero Text Styling - Easy color customization */
+#hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  color: #FFC45D;
+  text-shadow: 0 4px 12px rgba(28, 17, 10, 0.8),
+               0 2px 6px rgba(28, 17, 10, 0.6);
+}
+
+#hero-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: #CED3DC;
+  text-shadow: 0 4px 12px rgba(28, 17, 10, 0.8),
+               0 1px 4px rgba(28, 17, 10, 0.6);
+}
+
+/* Navbar Text Styling */
+#nav-brand {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #FFC45D;
+}
+
+.nav-link {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: #1C110A;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(99, 132, 117, 0.2);
+}
+
+/* About Section Styling */
+#about-section {
+  background: linear-gradient(to bottom, #CED3DC, #638475);
+  border-radius: 0;
+  padding: 5rem 3rem;
+  text-align: center;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#about-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #1C110A;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  #about-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #about-title {
+    font-size: 3.75rem;
+  }
+}
+
+#about-content {
+  color: #1C110A;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  max-width: 70rem;
+  margin: 0 auto 0.5rem;
+  padding: 0 3rem;
+}
+
+#about-content p {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  #about-content p {
+    font-size: 1.25rem;
+  }
+}
+
+.about-highlight {
+  color: #FFC45D;
+  font-weight: 700;
+}
+
+.skills-section {
+  padding-top: 2rem;
+}
+
+.skills-section h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #1C110A;
+  font-size: 1.875rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .skills-section h3 {
+    font-size: 2.25rem;
+  }
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.skill-card {
+  background-color: rgba(255, 196, 93, 0.1);
+  border: 1px solid rgba(255, 196, 93, 0.3);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  background-color: rgba(255, 196, 93, 0.2);
+  border-color: #FFC45D;
+  transform: translateY(-4px);
+}
+
+.skill-card h4 {
+  color: #1C110A;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.skill-card p {
+  color: #1C110A;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Expertise Section Styling */
+#expertise-section {
+  background: linear-gradient(to bottom, #638475, #1C110A);
+  border-radius: 0;
+  padding: 5rem 3rem;
+  text-align: center;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#expertise-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #FFC45D;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  #expertise-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #expertise-title {
+    font-size: 3.75rem;
+  }
+}
+
+#expertise-section .skill-card h4 {
+  color: #FFC45D;
+}
+
+#expertise-section .skill-card p {
+  color: #CED3DC;
+}
+
+#expertise-section .skill-card h4 {
+  color: #FFC45D;
+}
+
+#expertise-section .skill-card p {
+  color: #CED3DC;
+}
+
+/* Scroll Reveal Animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delay for skill cards */
+.skill-card.scroll-reveal:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.skill-card.scroll-reveal:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.skill-card.scroll-reveal:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+/* Fade-in animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animation classes for hero elements */
+.fade-in-bg {
+  animation: fadeIn 1s ease-in forwards;
+  opacity: 0;
+}
+
+.fade-in-gopuram {
+  animation: fadeIn 1s ease-in 0.8s forwards;
+  opacity: 0;
+}
+
+.fade-in-fg {
+  animation: fadeIn 1s ease-in forwards;
+  opacity: 0;
+}
+
+.fade-in-text {
+  animation: fadeIn 1s ease-in 4.5s forwards;
+  opacity: 0;
+}
+
+.fade-in-nav {
+  animation: fadeIn 1s ease-in 4.7s forwards;
+  opacity: 0;
+}
+
+/* Page loader overlay */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease-out 4.5s forwards;
+}
+
+.loader-content {
+  text-align: center;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+

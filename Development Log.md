@@ -308,9 +308,9 @@ Built complete three.js parallax hero using @react-three/fiber and @react-three/
 
 **Architecture:**
 - **3-Layer Parallax System:**
-  - Background layer (z: -2) - Slowest movement, furthest back
-  - Gopuram layer (z: -1) - Medium movement
-  - Foreground layer (z: 0) - Fastest movement, closest
+  - Background layer (z: -5) - Slowest movement, furthest back
+  - Gopuram layer (z: -3) - Medium movement
+  - Foreground layer (z: -2.5) - Fastest movement, closest
   
 **Interactive Features:**
 - **Mouse Parallax:** Layers respond to cursor movement with smooth interpolation

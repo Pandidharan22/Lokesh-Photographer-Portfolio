@@ -14,7 +14,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 h-16 nav-glass flex items-center justify-between"
+      className="fixed top-0 left-0 right-0 z-50 h-16 nav-glass flex items-center justify-between fade-in-nav"
       style={{ height: NAV_HEIGHT, paddingLeft: '3rem', paddingRight: '3rem' }}
       role="banner"
     >
@@ -23,30 +23,22 @@ export default function Navbar() {
         onClick={() => scrollToId("hero")}
         aria-label="Go to Home"
       >
-        <span className="text-xl font-bold tracking-wider text-white">LOKESH</span>
+        <span id="nav-brand" className="text-xl tracking-wider">LOKESH</span>
       </div>
 
       <nav aria-label="Main navigation">
         <ul className="flex items-center gap-6">
           <li>
             <button
-              className="text-sm hover:underline focus:outline-none text-white"
-              onClick={() => scrollToId("hero")}
+              className="nav-link text-sm focus:outline-none"
+              onClick={() => scrollToId("expertise")}
             >
-              Home
+              Expertise
             </button>
           </li>
           <li>
             <button
-              className="text-sm hover:underline focus:outline-none text-white"
-              onClick={() => scrollToId("about")}
-            >
-              About
-            </button>
-          </li>
-          <li>
-            <button
-              className="text-sm hover:underline focus:outline-none text-white"
+              className="nav-link text-sm focus:outline-none"
               onClick={() => scrollToId("contact")}
             >
               Contact
