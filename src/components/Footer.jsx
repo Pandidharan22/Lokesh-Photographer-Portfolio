@@ -8,24 +8,35 @@ import React from "react";
  */
 export default function Footer() {
   return (
-    <footer className="bg-neutral-950 border-t border-neutral-800 py-16">
-      <div className="max-w-4xl mx-auto text-center space-y-8">
+    <footer className="contact-footer" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+      <div style={{ maxWidth: '70rem', margin: '0 auto', textAlign: 'center' }}>
         {/* Contact Section Title */}
-        <h2 className="text-4xl md:text-5xl font-bold tracking-wide">
+        <h2 className="contact-title">
           Get In Touch
         </h2>
         
-        <p className="text-lg text-gray-400">
+        <p className="contact-subtitle">
           Let's capture your special moments together
         </p>
 
         {/* Contact Information */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 pt-4">
+        <div className="contact-info-container">
           {/* Phone */}
-          <div className="flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-neutral-800 rounded-full flex items-center justify-center group-hover:bg-neutral-700 transition-colors">
+          <div className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="contact-icon-wrapper" style={{ 
+              width: '3.5rem', 
+              height: '3.5rem', 
+              background: 'rgba(255, 196, 93, 0.1)', 
+              borderRadius: '50%', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              transition: 'background 0.3s',
+              flexShrink: 0
+            }}>
               <svg 
-                className="w-6 h-6 text-gray-300" 
+                className="contact-icon"
+                style={{ width: '1.75rem', height: '1.75rem', color: '#FFC45D' }}
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
@@ -39,23 +50,53 @@ export default function Footer() {
                 />
               </svg>
             </div>
-            <div className="text-left">
-              <p className="text-sm text-gray-500">Phone</p>
+            <div className="contact-details" style={{ textAlign: 'left' }}>
+              <p className="contact-label" style={{ 
+                fontFamily: 'Montserrat, sans-serif',
+                fontWeight: 500,
+                fontSize: '0.75rem',
+                color: '#638475',
+                marginBottom: '0.25rem',
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase'
+              }}>
+                Phone
+              </p>
               <a 
                 href="tel:+919876543210" 
-                className="text-lg font-medium hover:text-gray-300 transition-colors focus:outline-none focus:underline"
+                className="contact-value"
+                style={{ 
+                  fontFamily: 'Montserrat, sans-serif',
+                  fontWeight: 600,
+                  fontSize: '1.125rem',
+                  color: '#CED3DC',
+                  textDecoration: 'none',
+                  transition: 'color 0.3s',
+                  display: 'block'
+                }}
                 aria-label="Call Lokesh"
               >
-                +91 98765 43210
+                +91 9500556822
               </a>
             </div>
           </div>
 
           {/* Email */}
-          <div className="flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-neutral-800 rounded-full flex items-center justify-center group-hover:bg-neutral-700 transition-colors">
+          <div className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="contact-icon-wrapper" style={{ 
+              width: '3.5rem', 
+              height: '3.5rem', 
+              background: 'rgba(255, 196, 93, 0.1)', 
+              borderRadius: '50%', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              transition: 'background 0.3s',
+              flexShrink: 0
+            }}>
               <svg 
-                className="w-6 h-6 text-gray-300" 
+                className="contact-icon"
+                style={{ width: '1.75rem', height: '1.75rem', color: '#FFC45D' }}
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
@@ -69,23 +110,52 @@ export default function Footer() {
                 />
               </svg>
             </div>
-            <div className="text-left">
-              <p className="text-sm text-gray-500">Email</p>
+            <div className="contact-details" style={{ textAlign: 'left' }}>
+              <p className="contact-label" style={{ 
+                fontFamily: 'Montserrat, sans-serif',
+                fontWeight: 500,
+                fontSize: '0.75rem',
+                color: '#638475',
+                marginBottom: '0.25rem',
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase'
+              }}>
+                Email
+              </p>
               <a 
                 href="mailto:lokesh.photography@example.com" 
-                className="text-lg font-medium hover:text-gray-300 transition-colors focus:outline-none focus:underline"
+                className="contact-value"
+                style={{ 
+                  fontFamily: 'Montserrat, sans-serif',
+                  fontWeight: 600,
+                  fontSize: '1.125rem',
+                  color: '#CED3DC',
+                  textDecoration: 'none',
+                  transition: 'color 0.3s',
+                  display: 'block',
+                  wordBreak: 'break-word'
+                }}
                 aria-label="Email Lokesh"
               >
-                lokesh.photography@example.com
+                smnphotographytrt@gmail.com
               </a>
             </div>
           </div>
         </div>
 
         {/* Footer Copyright */}
-        <div className="pt-8 border-t border-neutral-800 mt-12">
-          <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} Lokesh Photography. All rights reserved.
+        <div style={{ 
+          paddingTop: '3rem', 
+          marginTop: '3rem'
+        }}>
+          <p style={{ 
+            fontFamily: 'Montserrat, sans-serif',
+            fontWeight: 400,
+            fontSize: '0.875rem',
+            color: '#638475',
+            letterSpacing: '0.025em'
+          }}>
+            © {new Date().getFullYear()} SMN Photography. All rights reserved.
           </p>
         </div>
       </div>

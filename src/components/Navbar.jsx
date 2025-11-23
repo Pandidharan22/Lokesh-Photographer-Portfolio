@@ -7,7 +7,7 @@ export default function Navbar() {
     const el = document.getElementById(id);
     if (!el) return;
     // compute top offset to avoid content hiding under the fixed navbar
-    const yOffset = -NAV_HEIGHT + 8; // 8px gap
+    const yOffset = -NAV_HEIGHT + 64; // Extra pixel to hide hero completely
     const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
     window.scrollTo({ top: y, behavior: "smooth" });
   };
@@ -31,17 +31,25 @@ export default function Navbar() {
           <li>
             <button
               className="nav-link text-sm focus:outline-none"
-              onClick={() => scrollToId("expertise")}
+              onClick={() => scrollToId("about")}
             >
-              Expertise
+              About
             </button>
           </li>
           <li>
             <button
               className="nav-link text-sm focus:outline-none"
+              onClick={() => scrollToId("expertise")}
+            >
+              Skills & Expertise
+            </button>
+          </li>
+          <li>
+            <button
+              className="nav-link nav-link-contact text-sm focus:outline-none"
               onClick={() => scrollToId("contact")}
             >
-              Contact
+              Get In Touch
             </button>
           </li>
         </ul>

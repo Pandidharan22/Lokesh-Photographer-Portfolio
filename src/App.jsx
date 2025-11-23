@@ -75,8 +75,8 @@ function App() {
             </div>
           </section>
 
-          <section id="contact" className="w-full scroll-mt-16" style={{width: '100%', marginTop: '0', padding: '5rem 3rem'}}>
-            <div style={{maxWidth: '70rem', margin: '0 auto', padding: '0'}}>
+          <section id="contact" className="w-full scroll-mt-16" style={{marginTop: '0'}}>
+            <div id="contact-section">
               <Footer/>
             </div>
           </section>

@@ -12,6 +12,10 @@ import foregroundImg from "../assets/foreground.png";
  * ParallaxLayer Component
  * Creates a single textured plane that responds to mouse movement and scroll
  */
+/**
+ * ParallaxLayer Component
+ * Creates a single textured plane that responds to mouse movement and scroll
+ */
 function ParallaxLayer({ texture, z, speed, mouseInfluence, isCover = false, offsetX = 0, offsetY = 0 }) {
   const meshRef = useRef();
   const { viewport } = useThree();
@@ -85,6 +89,8 @@ function ParallaxLayer({ texture, z, speed, mouseInfluence, isCover = false, off
  * Manages all parallax layers and camera
  */
 function ParallaxScene() {
+  const { viewport } = useThree();
+  
   // Load all textures
   const [background, gopuram, foreground] = useTexture([
     backgroundImg,
@@ -92,16 +98,40 @@ function ParallaxScene() {
     foregroundImg,
   ]);
 
+  // Detect mobile based on viewport width
+  const isMobile = viewport.width < 6;
+  
+  // Adjust offsets for mobile - center everything and reduce vertical offset
+  const foregroundOffsetX = isMobile ? 0 : -0.5;
+  const foregroundOffsetY = isMobile ? 0.5 : 2.0;
+  const gopuramOffsetX = isMobile ? 0.6 : 0.5;
+  const gopuramOffsetY = isMobile ? -1.5 : 0;
   return (
     <>
       {/* Background layer - slowest movement, furthest back, ALWAYS covers entire viewport */}
       <ParallaxLayer texture={background} z={-5} speed={0.3} mouseInfluence={0.3} isCover={true} />
       
       {/* Foreground layer - moved back but still in front of gopuram, shifted and covers full viewport */}
-      <ParallaxLayer texture={foreground} z={-2.5} speed={1} mouseInfluence={1.4} isCover={true} offsetX={-0.5} offsetY={2.0} />
+      <ParallaxLayer 
+        texture={foreground} 
+        z={-2.5} 
+        speed={1} 
+        mouseInfluence={isMobile ? 0.8 : 1.4} 
+        isCover={true} 
+        offsetX={foregroundOffsetX} 
+        offsetY={foregroundOffsetY} 
+      />
       
       {/* Middle layer (gopuram) - medium movement */}
-      <ParallaxLayer texture={gopuram} z={-3} speed={0.5} mouseInfluence={1} isCover={false} offsetX={0.55} />
+      <ParallaxLayer 
+        texture={gopuram} 
+        z={-3} 
+        speed={0.5} 
+        mouseInfluence={isMobile ? 0.6 : 1} 
+        isCover={false} 
+        offsetX={gopuramOffsetX}
+        offsetY={gopuramOffsetY} 
+      />
     </>
   );
 }
