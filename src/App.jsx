@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import HeroParallax from "./components/HeroParallax";
 import About from "./components/About";
 import Expertise from "./components/Expertise";
+import Portfolio from "./components/Portfolio";
 import Footer from "./components/Footer";
 
 import './App.css'
@@ -72,6 +73,12 @@ function App() {
           <section id="expertise" className="w-full scroll-mt-16" style={{marginTop: '0'}}>
             <div style={{width: '100%', padding: '0'}}>
               <Expertise />
+            </div>
+          </section>
+
+          <section id="portfolio" className="w-full scroll-mt-16" style={{marginTop: '0'}}>
+            <div style={{width: '100%', padding: '0'}}>
+              <Portfolio />
             </div>
           </section>
 
