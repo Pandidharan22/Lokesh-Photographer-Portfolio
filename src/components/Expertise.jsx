@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo } from "react";
 
-// Import SVG icons
+// ===== SKILL ICON IMPORTS =====
 import photoshopIcon from "../assets/skills/adobe-photoshop-icon.svg";
 import premiereIcon from "../assets/skills/adobe-premiere-pro-icon.svg";
 import afterEffectsIcon from "../assets/skills/adobe-after-effects-icon.svg";
@@ -10,12 +10,41 @@ import davinciIcon from "../assets/skills/davinci-resolve.svg";
 /**
  * Expertise Component
  * 
- * Displays photographer's skills and expertise with flowing menu animation
+ * Displays photographer's skills and tools with flowing menu animation.
+ * 
+ * Features:
+ * - Scroll reveal animation on title and description
+ * - Infinite horizontal scroll animation (30s loop)
+ * - Interactive tooltips on hover
+ * - Responsive icon sizing
+ * - Skills array is tripled for seamless infinite loop
+ * 
+ * Skills Displayed:
+ * - Adobe Photoshop
+ * - Adobe Premiere Pro
+ * - Adobe After Effects
+ * - Adobe Lightroom
+ * - DaVinci Resolve
+ * 
+ * @component
  */
 export default function Expertise() {
   const titleRef = useRef(null);
   const descRef = useRef(null);
 
+  // Memoize skills array to prevent recreation on each render
+  const skills = useMemo(() => [
+    { icon: photoshopIcon, alt: "Adobe Photoshop", name: "Adobe Photoshop" },
+    { icon: premiereIcon, alt: "Adobe Premiere Pro", name: "Adobe Premiere Pro" },
+    { icon: afterEffectsIcon, alt: "Adobe After Effects", name: "Adobe After Effects" },
+    { icon: lightroomIcon, alt: "Adobe Lightroom", name: "Adobe Lightroom" },
+    { icon: davinciIcon, alt: "DaVinci Resolve", name: "DaVinci Resolve" }
+  ], []);
+
+  /**
+   * Scroll Reveal Effect
+   * Adds reveal animation when elements enter viewport
+   */
   useEffect(() => {
     const observerOptions = {
       threshold: 0.2,
@@ -36,18 +65,14 @@ export default function Expertise() {
     return () => observer.disconnect();
   }, []);
 
-  const skills = [
-    { icon: photoshopIcon, alt: "Adobe Photoshop", name: "Adobe Photoshop" },
-    { icon: premiereIcon, alt: "Adobe Premiere Pro", name: "Adobe Premiere Pro" },
-    { icon: afterEffectsIcon, alt: "Adobe After Effects", name: "Adobe After Effects" },
-    { icon: lightroomIcon, alt: "Adobe Lightroom", name: "Adobe Lightroom" },
-    { icon: davinciIcon, alt: "DaVinci Resolve", name: "DaVinci Resolve" }
-  ];
-
   return (
     <div id="expertise-section">
-      <h2 id="expertise-title" ref={titleRef} className="scroll-reveal">Skills & Expertise</h2>
+      {/* ===== SECTION TITLE ===== */}
+      <h2 id="expertise-title" ref={titleRef} className="scroll-reveal">
+        Skills & Expertise
+      </h2>
       
+      {/* ===== DESCRIPTION ===== */}
       <div id="expertise-description" ref={descRef} className="scroll-reveal">
         <p>
           With a comprehensive skill set spanning photography, videography, and post-production editing, 
@@ -57,13 +82,21 @@ export default function Expertise() {
         </p>
       </div>
 
-      {/* Flowing Menu Animation */}
+      {/* ===== FLOWING MENU ANIMATION ===== */}
+      {/* Infinite horizontal scroll of skill icons */}
       <div className="flowing-menu">
         <div className="flowing-menu-track">
-          {/* Duplicate items for seamless loop */}
+          {/* Skills array is tripled to create seamless infinite loop */}
+          {/* Animation duration: 30 seconds per complete cycle */}
           {[...skills, ...skills, ...skills].map((skill, index) => (
             <div key={index} className="flowing-menu-item">
-              <img src={skill.icon} alt={skill.alt} className="skill-icon" />
+              <img 
+                src={skill.icon} 
+                alt={skill.alt} 
+                className="skill-icon"
+                loading="lazy"
+              />
+              {/* Tooltip appears on hover */}
               <span className="skill-tooltip">{skill.name}</span>
             </div>
           ))}

@@ -3,14 +3,29 @@ import React from "react";
 /**
  * Footer Component (Contact Section)
  * 
- * Displays contact information including phone and email.
- * Serves as both footer and contact section for the portfolio.
+ * Serves as both the contact section and footer for the portfolio.
+ * Displays contact information with interactive icons and copyright notice.
+ * 
+ * Features:
+ * - Phone and email contact with clickable links
+ * - Hover effects on icons
+ * - Responsive layout (two-column desktop, single-column mobile)
+ * - Dynamic copyright year
+ * - Accent color highlights (#638475)
+ * - Gradient background matching overall theme
+ * 
+ * Contact Methods:
+ * - Phone: +91 9500556822 (clickable tel: link)
+ * - Email: smnphotographytrt@gmail.com (clickable mailto: link)
+ * 
+ * @component
  */
 export default function Footer() {
   return (
     <footer className="contact-footer" style={{ fontFamily: 'Montserrat, sans-serif' }}>
       <div style={{ maxWidth: '70rem', margin: '0 auto', textAlign: 'center' }}>
-        {/* Contact Section Title */}
+        
+        {/* ===== CONTACT SECTION TITLE ===== */}
         <h2 className="contact-title">
           Get In Touch
         </h2>
@@ -19,9 +34,11 @@ export default function Footer() {
           Let's capture your special moments together
         </p>
 
-        {/* Contact Information */}
+        {/* ===== CONTACT INFORMATION ===== */}
+        {/* Two-column layout on desktop, stacks on mobile */}
         <div className="contact-info-container">
-          {/* Phone */}
+          
+          {/* PHONE CONTACT */}
           <div className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div className="contact-icon-wrapper" style={{ 
               width: '3.5rem', 
@@ -81,7 +98,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Email */}
+          {/* EMAIL CONTACT */}
           <div className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div className="contact-icon-wrapper" style={{ 
               width: '3.5rem', 
@@ -143,7 +160,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Footer Copyright */}
+        {/* ===== FOOTER COPYRIGHT ===== */}
+        {/* Dynamic year updates automatically */}
         <div style={{ 
           paddingTop: '3rem', 
           marginTop: '3rem'
