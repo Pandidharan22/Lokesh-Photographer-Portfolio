@@ -44,7 +44,7 @@ My client, Lokesh, had specific requirements for this project:
 ### What I Delivered:
 
 #### 1. **Immersive 3D Parallax Hero Section**
-The standout feature of this project - I implemented a fully interactive Three.js parallax effect featuring:
+The standout feature of this project - I implemented a fully interactive React Three Fiber (R3F) parallax effect featuring:
 - **Three Layered Images**: Background, temple (gopuram), and foreground
 - **Mouse Interaction**: Layers respond to cursor movement, creating depth
 - **Responsive Offsets**: Mobile-optimized positioning for perfect alignment
@@ -112,7 +112,7 @@ Interactive tooltips reveal tool names on hover.
 src/
 ├── components/
 │   ├── Navbar.jsx           # Fixed navigation with scroll detection
-│   ├── HeroParallax.jsx     # Three.js parallax hero (main feature)
+│   ├── HeroParallax.jsx     # R3F parallax hero (main feature)
 │   ├── About.jsx            # Photographer bio with Chroma Grid
 │   ├── Expertise.jsx        # Flowing skill menu animation
 │   ├── Portfolio.jsx        # Image carousel
@@ -131,7 +131,7 @@ src/
 
 ### **Key Technical Implementations**
 
-#### 1. **Three.js Parallax System**
+#### 1. **React Three Fiber Parallax System**
 - **React Three Fiber**: Declarative 3D rendering
 - **@react-three/drei**: useTexture hook for image loading
 - **ParallaxLayer Component**: Reusable layer with customizable depth
@@ -199,8 +199,8 @@ src/
 
 ## ✨ Advanced Features
 
-### **1. Three.js Parallax Implementation**
-The hero section uses a sophisticated layering system:
+### **1. React Three Fiber Parallax Implementation**
+The hero section uses a sophisticated layering system powered by R3F (built on Three.js):
 
 - **Layer 1 (Background)**: Z-depth -5, 1.5x scale, minimal mouse influence (0.3)
 - **Layer 2 (Gopuram)**: Z-depth -3, 1.1x scale, medium mouse influence (0.6-1.0)
@@ -232,7 +232,7 @@ Infinite scroll implementation:
 ## 📱 Responsive Design Highlights
 
 ### **Desktop (1024px+)**
-- Full Three.js parallax with dramatic offsets
+- Full R3F parallax with dramatic offsets
 - Two-column layouts for About section
 - Large, prominent navigation
 - 16:9 carousel aspect ratio
@@ -262,7 +262,7 @@ Infinite scroll implementation:
 ✅ Fast loading times and smooth animations  
 
 ### **Technical Achievements**
-✅ Complex Three.js integration with React  
+✅ Complex React Three Fiber integration with React  
 ✅ Performance-optimized with memoization and lazy loading  
 ✅ Comprehensive code documentation  
 ✅ Maintainable component architecture  
@@ -367,7 +367,7 @@ Replace in `src/assets/`:
 This portfolio was built as a **freelance commission** for Lokesh, a talented wedding photographer in Tiruttani, Tamil Nadu. The project focused on creating a memorable first impression through innovative use of 3D graphics while maintaining cultural relevance with temple imagery.
 
 ### Key Challenges Solved:
-1. **3D Performance**: Optimized Three.js rendering for smooth 60fps on mobile
+1. **3D Performance**: Optimized R3F rendering for smooth 60fps on mobile
 2. **Cultural Relevance**: Temple imagery resonates with target audience
 3. **Mobile Experience**: Ultra-thin navbar and optimized layouts
 4. **Load Times**: Lazy loading and code splitting for fast performance
@@ -393,7 +393,7 @@ Code structure and implementation © 2025 Pandidharan
 
 **Pandidharan**  
 Freelance Developer  
-Specializing in React, Three.js, and modern web applications
+Specializing in React, React Three Fiber, and modern web applications
 
 - GitHub: [@Pandidharan22](https://github.com/Pandidharan22)
 - Project: [Photographer Portfolio](https://github.com/Pandidharan22/Photographer-Portfolio)
