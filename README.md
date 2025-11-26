@@ -9,7 +9,7 @@ A stunning, fully responsive portfolio website built for a professional wedding 
 This is a **freelance project** developed for **Lokesh (SMN Photography)**, a wedding photographer who needed a professional online presence to showcase his work and attract potential clients. The portfolio combines cutting-edge web technologies with thoughtful design to create an engaging user experience that reflects the artistry and emotion of wedding photography.
 
 ### 🌟 Live Demo
-[View Portfolio](https://pandidharan22.github.io/Photographer-Portfolio/)
+[View Portfolio](https://lokesh-portfolio-beryl.vercel.app/)
 
 ### 📂 Repository
 [GitHub Repository](https://github.com/Pandidharan22/Photographer-Portfolio)
